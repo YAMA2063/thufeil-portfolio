@@ -3,302 +3,567 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Muhammad Thufeil Putrayama, UI/UX, chatbot RAG, web</title>
-<meta name="description" content="Portofolio Muhammad Thufeil Putrayama, lulusan S1 Sistem Informasi Gunadarma. Chatbot RAG, UI/UX di Figma, aplikasi web, poster, dan video dokumenter yang dibuat dengan AI agent.">
+<title>Muhammad Thufeil Putrayama — UI/UX, Chatbot RAG, Web &amp; Video</title>
+<meta name="description" content="Portofolio Muhammad Thufeil Putrayama, lulusan S1 Sistem Informasi Universitas Gunadarma (IPK 3,72) &amp; sertifikasi BNSP Junior Web Programmer. Chatbot RAG, UI/UX Figma, aplikasi web, poster, dan video dokumenter berbasis AI agent.">
+<meta name="theme-color" content="#d6e8ff">
 <link rel="icon" href="./assets/avatar_hero.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./style.css?v=20261102g">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./style.css?v=20261128h">
 </head>
 <body>
 <div class="glow" id="glow" aria-hidden="true"></div>
+
 <header class="nv" id="nv">
   <div class="nv-in">
-    <a href="#atas" class="nv-brand"><span class="nv-ava"><img src="./assets/avatar_hero.jpg" alt="" width="42" height="42"></span><span class="nv-bt"><b>Thufeil Putrayama</b><small>Portofolio</small></span></a>
-    <nav class="nv-links" id="nvLinks" aria-label="Menu utama"><span class="nv-mark" aria-hidden="true"></span><a href="#atas"><i>01</i>Beranda</a><a href="#karya"><i>02</i>Karya</a><a href="#studio"><i>03</i>Presentasi</a><a href="#latar"><i>04</i>Latar</a><a href="#sertifikat"><i>05</i>Sertifikat</a><a href="#kontak"><i>06</i>Kontak</a><a class="nv-cvm" href="./assets/CV_ATS_MUHAMMAD_THUFEIL_PUTRAYAMA.pdf" download>Unduh CV</a></nav>
+    <a href="#atas" class="nv-brand">
+      <span class="nv-ava"><img src="./assets/avatar_hero.jpg" alt="" width="42" height="42"></span>
+      <span class="nv-bt"><b>Muhammad Thufeil Putrayama</b><small>Portofolio</small></span>
+    </a>
+
+    <nav class="nv-links" id="nvLinks" aria-label="Menu utama">
+      <span class="nv-mark" aria-hidden="true"></span>
+      <a href="#atas"><i>01</i>Beranda</a>
+      <a href="#karya"><i>02</i>Karya</a>
+      <a href="#studio"><i>03</i>Presentasi</a>
+      <a href="#latar"><i>04</i>Latar</a>
+      <a href="#sertifikat"><i>05</i>Sertifikat</a>
+      <a href="#kontak"><i>06</i>Kontak</a>
+      <a class="nv-cvm" href="./assets/CV_ATS_MUHAMMAD_THUFEIL_PUTRAYAMA.pdf" download>Unduh CV</a>
+    </nav>
+
     <a class="nv-cv" href="./assets/CV_ATS_MUHAMMAD_THUFEIL_PUTRAYAMA.pdf" download>Unduh CV</a>
-    <button class="nv-burger" id="nvBurger" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="nvLinks"><i></i><i></i><i></i></button>
+
+    <button class="nv-burger" id="nvBurger" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="nvLinks">
+      <i></i><i></i><i></i>
+    </button>
   </div>
   <div class="nv-prog" id="nvProg" aria-hidden="true"></div>
 </header>
 
 <main>
+<!-- ===== 01. HERO ===== -->
 <section class="hero" id="atas">
   <canvas id="heat" aria-hidden="true"></canvas>
-  <h1><span class="first">Muhammad</span><span>Thufeil</span><span>Putrayama</span></h1>
-  <div class="photo"><figure class="portrait"><img src="./assets/avatar_hero.jpg" alt="Potret Muhammad Thufeil Putrayama" width="750" height="1080"></figure><span class="sticker">IPK 3,72<small>S1 Sistem Informasi</small></span></div>
-  <div class="hero-foot">
-    <p class="lede">Lulusan S1 Sistem Informasi Universitas Gunadarma dengan sertifikasi BNSP sebagai Junior Web Programmer. Membuat website, chatbot, dan video dokumenter.</p>
-    <button class="detail gyrobtn" id="gyrobtn" aria-pressed="false" hidden>Gyro: mati</button>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1>
+        <span class="first">Muhammad</span>
+        <span class="mid">Thufeil</span>
+        <span class="last">Putrayama</span>
+      </h1>
+
+      <p class="lede">Lulusan S1 Sistem Informasi Universitas Gunadarma dengan sertifikasi nasional <strong>BNSP Junior Web Programmer</strong>. Membuat chatbot RAG, desain UI/UX di Figma, aplikasi web, poster, dan video dokumenter.</p>
+
+      <div class="hero-acts">
+        <a class="hbtn hbtn-primary" href="#karya">Lihat Karya ↓</a>
+        <a class="hbtn hbtn-secondary" href="./assets/CV_ATS_MUHAMMAD_THUFEIL_PUTRAYAMA.pdf" download>Unduh CV</a>
+        <button class="hbtn hbtn-gyro" id="gyrobtn" type="button" aria-pressed="false" hidden>Gyro: mati</button>
+      </div>
+
+      <p class="hint">Gerakkan kursor di atas nama untuk melihat efek warna panas.</p>
+    </div>
+
+    <div class="hero-media">
+      <div class="photo" id="heroPhoto">
+        <figure class="portrait">
+          <img src="./assets/avatar_hero.jpg" alt="Potret Muhammad Thufeil Putrayama" width="750" height="1080">
+        </figure>
+        <span class="sticker">IPK 3,72<small>S1 Sistem Informasi</small></span>
+      </div>
+    </div>
   </div>
-  <p class="hint">Gerakkan kursor di atas nama. Di HP, nyalakan Gyro lalu miringkan ponsel.</p>
 </section>
 
-<div class="band" aria-hidden="true"><div class="track"><span>Website dan aplikasi web</span><span>UI/UX dan prototipe Figma</span><span>Chatbot RAG</span><span>AI agent untuk produksi video</span><span>Video dokumenter</span><span>Animasi 2D berbasis kode</span><span>Desain poster</span><span>Website dan aplikasi web</span><span>UI/UX dan prototipe Figma</span><span>Chatbot RAG</span><span>AI agent untuk produksi video</span><span>Video dokumenter</span><span>Animasi 2D berbasis kode</span><span>Desain poster</span></div></div>
+<!-- ===== MARQUEE ===== -->
+<div class="band" aria-hidden="true">
+  <div class="track">
+    <span>Website dan aplikasi web</span>
+    <span>UI/UX dan prototipe Figma</span>
+    <span>Chatbot RAG</span>
+    <span>AI agent untuk produksi video</span>
+    <span>Video dokumenter</span>
+    <span>Animasi 2D berbasis kode</span>
+    <span>Desain poster</span>
+    <span>Website dan aplikasi web</span>
+    <span>UI/UX dan prototipe Figma</span>
+    <span>Chatbot RAG</span>
+    <span>AI agent untuk produksi video</span>
+    <span>Video dokumenter</span>
+    <span>Animasi 2D berbasis kode</span>
+    <span>Desain poster</span>
+  </div>
+</div>
 
+<!-- ===== 02. KARYA (COLOR-BLOCKED CHAPTERS, CLEAN ALIGNMENT) ===== -->
 <section id="karya" class="work">
-  <h2>Karya</h2>
-  <div class="filters" role="group" aria-label="Filter karya"><button aria-pressed="true" data-f="all">Semua</button><button aria-pressed="false" data-f="ai">AI dan chatbot</button><button aria-pressed="false" data-f="uiux">UI/UX dan web</button><button aria-pressed="false" data-f="app">Aplikasi (APK)</button><button aria-pressed="false" data-f="konten">Konten dan visual</button></div>
+  <div class="wrap work-head">
+    <div class="work-head-row">
+      <h2>Karya</h2>
+      <p class="work-sub">Sembilan proyek pilihan — dari skripsi AI Chatbot RAG, sistem desain Figma &amp; redesain, aplikasi fullstack &amp; multi-platform, hingga poster dan channel YouTube dokumenter.</p>
+    </div>
+    <div class="filters" role="group" aria-label="Filter karya">
+      <button aria-pressed="true" data-f="all">Semua <span>9</span></button>
+      <button aria-pressed="false" data-f="ai">AI dan chatbot <span>1</span></button>
+      <button aria-pressed="false" data-f="uiux">UI/UX dan web <span>4</span></button>
+      <button aria-pressed="false" data-f="app">Aplikasi (APK) <span>1</span></button>
+      <button aria-pressed="false" data-f="konten">Konten dan visual <span>3</span></button>
+    </div>
+  </div>
 
+  <!-- 01. CHATBOT RAG -->
   <article data-cat="ai" data-id="rag" class="row">
-    <figure class="sheet shot">
-      <img src="./assets/chatbot_light_chat.png" alt="Demo percakapan chatbot RAG Gunadarma dengan sitasi dokumen resmi">
-      <div class="tabs" role="tablist">
-        <button role="tab" aria-selected="true" data-img="./assets/chatbot_light_chat.png" data-alt="Demo percakapan chatbot RAG Gunadarma" data-cap="Demo Percakapan: Tanya jawab resmi BAAK bertema terang, dilengkapi rujukan sitasi dokumen kampus dan latensi 4,65 detik.">Percakapan RAG</button>
-        <button role="tab" aria-selected="false" data-img="./assets/chatbot_light_beranda.png" data-alt="Tampilan beranda Asisten AI Gunadarma" data-cap="Antarmuka Beranda: Desain interaktif modern tema terang Gunadarma dengan tombol pintas pertanyaan akademik resmi.">Beranda AI</button>
-        <button role="tab" aria-selected="false" data-img="./assets/chatbot_light_admin.png" data-alt="Dashboard manajemen dokumen dan sinkronisasi vektor admin" data-cap="Dashboard Admin: Manajemen 153 dokumen kampus, status terindeks ChromaDB, dan rincian chunking.">Dashboard Admin</button>
-        <button role="tab" aria-selected="false" data-img="./assets/chatbot_uji_akurasi.png" data-alt="Hasil pengujian akurasi dan performa skripsi" data-cap="Pengujian Skripsi BAAK: Akurasi jawaban 86,67%, 90,00% bebas halusinasi, dan rata-rata waktu jawab 4,81 detik dari 30 skenario uji.">Uji Akurasi</button>
-        <button role="tab" aria-selected="false" data-img="./assets/chatbot_uji_ablation.png" data-alt="Hasil evaluasi ablation study retrieval" data-cap="Ablation Study: Evaluasi kuantitatif 4 skenario membuktikan pencarian hybrid BM25 + Vektor mencapai Hit Rate@5 76,7% dan MRR 0,644.">Ablation Study</button>
+    <div class="wrap row-in">
+      <figure class="sheet shot">
+        <div class="shot-stage">
+          <img src="./assets/chatbot_light_chat.png" alt="Demo percakapan chatbot RAG Gunadarma dengan sitasi dokumen resmi">
+        </div>
+        <div class="tabs" role="tablist">
+          <button role="tab" aria-selected="true" data-img="./assets/chatbot_light_chat.png" data-alt="Demo percakapan chatbot RAG Gunadarma" data-cap="Demo Percakapan: Tanya jawab resmi BAAK bertema terang, dilengkapi rujukan sitasi dokumen kampus dan latensi 4,65 detik.">Percakapan RAG</button>
+          <button role="tab" aria-selected="false" data-img="./assets/chatbot_light_beranda.png" data-alt="Tampilan beranda Asisten AI Gunadarma" data-cap="Antarmuka Beranda: Desain interaktif modern tema terang Gunadarma dengan tombol pintas pertanyaan akademik resmi.">Beranda AI</button>
+          <button role="tab" aria-selected="false" data-img="./assets/chatbot_light_admin.png" data-alt="Dashboard manajemen dokumen dan sinkronisasi vektor admin" data-cap="Dashboard Admin: Manajemen 153 dokumen kampus, status terindeks ChromaDB, dan rincian chunking.">Dashboard Admin</button>
+          <button role="tab" aria-selected="false" data-img="./assets/chatbot_uji_akurasi.png" data-alt="Hasil pengujian akurasi dan performa skripsi" data-cap="Pengujian Skripsi BAAK: Akurasi jawaban 86,67%, 90,00% bebas halusinasi, dan rata-rata waktu jawab 4,81 detik dari 30 skenario uji.">Uji Akurasi</button>
+          <button role="tab" aria-selected="false" data-img="./assets/chatbot_uji_ablation.png" data-alt="Hasil evaluasi ablation study retrieval" data-cap="Ablation Study: Evaluasi kuantitatif 4 skenario membuktikan pencarian hybrid BM25 + Vektor mencapai Hit Rate@5 76,7% dan MRR 0,644.">Ablation Study</button>
+        </div>
+        <figcaption>Demo Percakapan: Tanya jawab resmi BAAK bertema terang, dilengkapi rujukan sitasi dokumen kampus dan latensi 4,65 detik.</figcaption>
+      </figure>
+      <div class="txt">
+        <div class="row-top"><span class="row-idx">01</span><p class="kind">Skripsi S1 Sistem Informasi, 2026</p></div>
+        <h3>Chatbot Informasi Akademik BAAK</h3>
+        <p class="hook">Chatbot yang menjawab pertanyaan seputar kampus dari dokumen resmi, dan menyebutkan sumbernya.</p>
+        <div class="stats">
+          <div class="stat"><b>86,67%</b><span>akurasi jawaban</span></div>
+          <div class="stat"><b>90%</b><span>bebas halusinasi</span></div>
+          <div class="stat"><b>4,81 dtk</b><span>rata-rata respons</span></div>
+        </div>
+        <div class="tgs"><span class="tg">Hybrid RAG</span><span class="tg">FastAPI</span><span class="tg">ChromaDB</span><span class="tg">BM25 + E5</span><span class="tg">Groq LLaMA 3.3</span><span class="tg">Gemini</span><span class="tg more">+3 lagi</span></div>
+        <div class="acts"><button class="detail" data-p="rag">Lihat detail</button></div>
       </div>
-      <figcaption>Demo Percakapan: Tanya jawab resmi BAAK bertema terang, dilengkapi rujukan sitasi dokumen kampus dan latensi 4,65 detik.</figcaption>
-    </figure>
-    <div class="txt">
-      <p class="kind">Skripsi S1 Sistem Informasi, 2026</p>
-      <h3>Chatbot Informasi Akademik BAAK</h3>
-      <p class="hook">Chatbot yang menjawab pertanyaan seputar kampus dari dokumen resmi, dan menyebutkan sumbernya.</p>
-      <div class="stats"><div class="stat"><b>86,67%</b><span>akurasi jawaban</span></div><div class="stat"><b>90%</b><span>bebas halusinasi</span></div><div class="stat"><b>4,81 dtk</b><span>rata-rata respons</span></div></div>
-      <div class="tgs"><span class="tg">Hybrid RAG</span><span class="tg">FastAPI</span><span class="tg">ChromaDB</span><span class="tg">BM25 + E5</span><span class="tg">Groq LLaMA 3.3</span><span class="tg">Gemini</span><span class="tg more">+3 lagi</span></div>
-      <div class="acts"><button class="detail" data-p="rag">Lihat detail</button></div>
     </div>
   </article>
 
+  <!-- 02. PLATFORM RT 02 -->
   <article data-cat="uiux" data-id="rt" class="row flip">
-    <figure class="sheet shot">
-      <img id="fimg" src="./assets/figma_rt02_dashboard.png" alt="Dashboard Warga platform iuran kas RT 02 di Figma">
-      <div class="tabs" role="tablist">
-        <button role="tab" aria-selected="true" data-img="./assets/figma_rt02_dashboard.png" data-alt="Dashboard Warga platform iuran kas RT 02 di Figma" data-cap="Dashboard Warga: informasi tagihan tertunda, riwayat pembayaran terbaru, grafik tren kas bulanan, dan diagram alokasi dana RT.">Warga</button>
-        <button role="tab" aria-selected="false" data-img="./assets/figma_rt02_admin.png" data-alt="Dashboard Admin platform iuran kas RT 02 di Figma" data-cap="Dashboard Admin: kontrol kas RT, aksi cepat tambah warga & buat tagihan, serta verifikasi konfirmasi pembayaran warga.">Admin</button>
-        <button role="tab" aria-selected="false" data-img="./assets/figma_rt02_pembayaran.png" data-alt="Alur pembayaran iuran dengan pilihan QRIS dan transfer bank" data-cap="Alur Pembayaran: pilihan jenis iuran (Bulanan, Kebersihan, Keamanan, THR), rincian tagihan, dan scan barcode QRIS instan.">Pembayaran QRIS</button>
-        <button role="tab" aria-selected="false" data-img="./assets/figma_rt02_laporan.png" data-alt="Halaman laporan keuangan dan transparansi kas RT 02" data-cap="Laporan Keuangan: transparansi total pemasukan, pengeluaran, saldo kas akhir, serta grafik dan rincian arus kas.">Laporan Kas</button>
-        <button role="tab" aria-selected="false" data-img="./assets/figma_rt02_riwayat.png" data-alt="Halaman riwayat transaksi dan pembayaran iuran warga" data-cap="Riwayat Transaksi: tracking status pembayaran (dikonfirmasi/menunggu), rincian transfer/QRIS, serta tombol unduh bukti bayar.">Riwayat</button>
+    <div class="wrap row-in">
+      <figure class="sheet shot">
+        <div class="shot-stage light-mat">
+          <img id="fimg" src="./assets/figma_rt02_dashboard.png" alt="Dashboard Warga platform iuran kas RT 02 di Figma">
+        </div>
+        <div class="tabs" role="tablist">
+          <button role="tab" aria-selected="true" data-img="./assets/figma_rt02_dashboard.png" data-alt="Dashboard Warga platform iuran kas RT 02 di Figma" data-cap="Dashboard Warga: informasi tagihan tertunda, riwayat pembayaran terbaru, grafik tren kas bulanan, dan diagram alokasi dana RT.">Warga</button>
+          <button role="tab" aria-selected="false" data-img="./assets/figma_rt02_admin.png" data-alt="Dashboard Admin platform iuran kas RT 02 di Figma" data-cap="Dashboard Admin: kontrol kas RT, aksi cepat tambah warga &amp; buat tagihan, serta verifikasi konfirmasi pembayaran warga.">Admin</button>
+          <button role="tab" aria-selected="false" data-img="./assets/figma_rt02_pembayaran.png" data-alt="Alur pembayaran iuran dengan pilihan QRIS dan transfer bank" data-cap="Alur Pembayaran: pilihan jenis iuran (Bulanan, Kebersihan, Keamanan, THR), rincian tagihan, dan scan barcode QRIS instan.">Pembayaran QRIS</button>
+          <button role="tab" aria-selected="false" data-img="./assets/figma_rt02_laporan.png" data-alt="Halaman laporan keuangan dan transparansi kas RT 02" data-cap="Laporan Keuangan: transparansi total pemasukan, pengeluaran, saldo kas akhir, serta grafik dan rincian arus kas.">Laporan Kas</button>
+          <button role="tab" aria-selected="false" data-img="./assets/figma_rt02_riwayat.png" data-alt="Halaman riwayat transaksi dan pembayaran iuran warga" data-cap="Riwayat Transaksi: tracking status pembayaran (dikonfirmasi/menunggu), rincian transfer/QRIS, serta tombol unduh bukti bayar.">Riwayat</button>
+        </div>
+        <figcaption id="fcap">Dashboard Warga: informasi tagihan tertunda, riwayat pembayaran terbaru, grafik tren kas bulanan, dan diagram alokasi dana RT.</figcaption>
+      </figure>
+      <div class="txt">
+        <div class="row-top"><span class="row-idx">02</span><p class="kind">Penulisan Ilmiah, UI/UX · Versi Awal</p></div>
+        <h3>Platform iuran dan kas RT 02</h3>
+        <p class="hook">Website untuk bayar iuran dan melihat laporan kas RT, dirancang di Figma lewat lima tahap Design Thinking.</p>
+        <div class="stats">
+          <div class="stat"><b>100%</b><span>tugas berhasil diselesaikan</span></div>
+          <div class="stat"><b>17</b><span>warga &amp; pengurus ikut menguji</span></div>
+          <div class="stat"><b>5</b><span>tahap Design Thinking</span></div>
+        </div>
+        <div class="tgs"><span class="tg">Figma</span><span class="tg">Design Thinking</span><span class="tg">Maze</span><span class="tg">Prototipe high-fidelity</span></div>
+        <div class="acts">
+          <button class="detail" data-p="rt">Lihat detail</button>
+          <a class="link" href="https://www.figma.com/design/MJfDGNE7hkUOc93Ey9SGgQ/FILE-ASLI--2-?node-id=0-1&amp;p=f&amp;t=LynvMIPhusCoYndW-0" target="_blank" rel="noopener">Buka di Figma ↗</a>
+        </div>
       </div>
-      <figcaption id="fcap">Dashboard Warga: informasi tagihan tertunda, riwayat pembayaran terbaru, grafik tren kas bulanan, dan diagram alokasi dana RT.</figcaption>
-    </figure>
-    <div class="txt">
-      <p class="kind">Penulisan Ilmiah, UI/UX</p>
-      <h3>Platform iuran dan kas RT 02</h3>
-      <p class="hook">Website untuk bayar iuran dan melihat laporan kas RT, dirancang di Figma lewat lima tahap Design Thinking.</p>
-      <div class="stats"><div class="stat"><b>100%</b><span>tugas berhasil diselesaikan</span></div><div class="stat"><b>17</b><span>warga dan pengurus ikut menguji</span></div><div class="stat"><b>5</b><span>tahap Design Thinking</span></div></div>
-      <div class="tgs"><span class="tg">Figma</span><span class="tg">Design Thinking</span><span class="tg">Maze</span><span class="tg">Prototipe high-fidelity</span></div>
-      <div class="acts"><button class="detail" data-p="rt">Lihat detail</button><a class="link" href="https://www.figma.com/design/MJfDGNE7hkUOc93Ey9SGgQ/FILE-ASLI--2-?node-id=0-1&p=f&t=LynvMIPhusCoYndW-0" target="_blank" rel="noopener">Buka di Figma ↗</a></div>
     </div>
   </article>
 
-  <article data-cat="uiux" data-id="himpaudi" class="row">
-    <figure class="sheet shot">
-      <img src="./assets/himpaudi_01_hero_beranda.png" alt="Desain Antarmuka HIMPAUDI Bekasi Timur di Figma">
-      <div class="tabs" role="tablist">
-        <button role="tab" aria-selected="true" data-img="./assets/himpaudi_01_hero_beranda.png" data-alt="Beranda portal HIMPAUDI Bekasi Timur" data-cap="Beranda Utama: navigasi profil organisasi, statistik lembaga PAUD terdaftar, dan agenda kegiatan pendidik.">Beranda</button>
-        <button role="tab" aria-selected="false" data-img="./assets/himpaudi_08_user_kta_digital.png" data-alt="Panel verifikasi dan penerbitan KTA digital guru PAUD" data-cap="KTA Digital Pendidik: verifikasi berkas dan penerbitan identitas resmi guru PAUD berbasis QR Code unik untuk validasi keanggotaan dan presensi seminar.">KTA Digital</button>
-        <button role="tab" aria-selected="false" data-img="./assets/himpaudi_07_user_dashboard.png" data-alt="Dashboard pendidik dan guru PAUD" data-cap="Dashboard Pendidik: manajemen keikutsertaan pelatihan, sertifikat kegiatan, dan tiket elektronik seminar.">Portal Guru</button>
-        <button role="tab" aria-selected="false" data-img="./assets/himpaudi_11_admin_scanner_presensi.png" data-alt="Panel Administrator HIMPAUDI Bekasi Timur" data-cap="Panel Administrator: dashboard manajemen data lembaga, statistik pendidik, publikasi warta kegiatan, dan kontrol sistem.">Admin Panel</button>
-        <button role="tab" aria-selected="false" data-img="./assets/himpaudi_06_figma_canvas_overview.png" data-alt="Struktur Kanvas Master 55 Layar Desain Sistem di Figma" data-cap="Arsitektur Kanvas Figma: perancangan 55 frame sistem informasi terstruktur (Publik, Portal Guru, Panel Admin) lengkap dengan autolayout dan design system.">Kanvas Figma</button>
+  <!-- 03. REDESAIN PLATFORM RT 02 -->
+  <article data-cat="uiux" data-id="rt-redesign" class="row">
+    <div class="wrap row-in">
+      <figure class="sheet shot">
+        <div class="shot-stage light-mat">
+          <img src="./assets/rt02_redesign_01_beranda.png" alt="Redesain Beranda Publik Platform Iuran & Kas RT 002 Edisi Prestige di Figma">
+        </div>
+        <div class="tabs" role="tablist">
+          <button role="tab" aria-selected="true" data-img="./assets/rt02_redesign_01_beranda.png" data-alt="Beranda Publik Luminous Porcelain RT 002" data-cap="Beranda Publik Edisi Prestige: navigasi kapsul melayang (floating pill nav), tipografi Inter Tight editorial, dan gerbang akses warga.">Beranda</button>
+          <button role="tab" aria-selected="false" data-img="./assets/rt02_redesign_04_dashboard_warga.png" data-alt="Dashboard Warga Redesain Iuran & Kas RT 002" data-cap="Dashboard Warga: kartu saldo kolektif Rp 17.632.500 (+14,2% vs Mei), Paspor Iuran jejak 12 bulan Blok E20, dan grafik arus kas.">Dashboard Warga</button>
+          <button role="tab" aria-selected="false" data-img="./assets/rt02_redesign_05_bayar_qris.png" data-alt="Alur Bayar Iuran via QRIS Resmi RT 002" data-cap="Pembayaran QRIS Instan: tampilan QR resmi RT 002 beserta panduan langkah bayar dan penerbitan e-kuitansi digital otomatis.">Bayar QRIS</button>
+          <button role="tab" aria-selected="false" data-img="./assets/rt02_redesign_09_dashboard_admin.png" data-alt="Dashboard Bendahara & Admin RT 002" data-cap="Panel Bendahara RT 002: monitoring kepatuhan 42/48 KK lunas, antrean verifikasi bukti transfer Rp 480.000, dan alokasi anggaran teraudit.">Panel Bendahara</button>
+          <button role="tab" aria-selected="false" data-img="./assets/rt02_redesign_12_design_system.png" data-alt="Design System Luminous Porcelain RT 002" data-cap="Design System Terkunci: palet Luminous Porcelain &amp; Royal Sapphire, Inter Tabular Numerals, serta komponen 100% Auto-Layout + 21 layar mobile 390px.">Design System</button>
+        </div>
+        <figcaption>Beranda Publik Edisi Prestige: navigasi kapsul melayang (floating pill nav), tipografi Inter Tight editorial, dan gerbang akses warga.</figcaption>
+      </figure>
+      <div class="txt">
+        <div class="row-top"><span class="row-idx">03</span><p class="kind">UI/UX Redesign • Figma Pro &amp; Design System</p></div>
+        <h3>Redesain Iuran &amp; Kas RT 002 (Edisi Prestige)</h3>
+        <p class="hook">Pembaruan menyeluruh desain awal RT 02 ke gaya editorial Luminous Porcelain dengan Floating Pill Navigation, Paspor Iuran 12 bulan, dan 21 layar aplikasi mobile 390px.</p>
+        <div class="stats">
+          <div class="stat"><b>57</b><span>layar Figma Auto-Layout</span></div>
+          <div class="stat"><b>21</b><span>layar aplikasi mobile 390px</span></div>
+          <div class="stat"><b>3</b><span>alur prototipe interaktif</span></div>
+        </div>
+        <div class="tgs"><span class="tg">UI/UX Redesign</span><span class="tg">Figma Auto-Layout</span><span class="tg">Design System</span><span class="tg">Mobile UI (390px)</span><span class="tg">Tabular Numerals</span></div>
+        <div class="acts">
+          <button class="detail" data-p="rt_redesign">Lihat detail</button>
+          <a class="link" href="https://www.figma.com/design/M6BpaoTpmjzvcyeAhCsjJt/Iuran_Kas_RT002_REDESAIN?node-id=1-1&amp;p=f&amp;t=EaQp75faT92iEo6s-0" target="_blank" rel="noopener">Buka di Figma ↗</a>
+        </div>
       </div>
-      <figcaption>Beranda Utama: navigasi profil organisasi, statistik lembaga PAUD terdaftar, dan agenda kegiatan pendidik.</figcaption>
-    </figure>
-    <div class="txt">
-      <p class="kind">Mata Kuliah Pengelolaan Proyek Sistem Informasi (4 SKS) • UI/UX &amp; SDD</p>
-      <h3>Sistem Informasi Website HIMPAUDI Bekasi Timur</h3>
-      <p class="hook">Proyek mata kuliah Pengelolaan Proyek Sistem Informasi (4 SKS) di Universitas Gunadarma. Merancang sistem informasi terintegrasi dan antarmuka komprehensif untuk HIMPAUDI Cabang Bekasi Timur, mencakup direktori PAUD, KTA digital ber-QR Code, manajemen diklat, dan dokumen SDD 92 halaman.</p>
-      <div class="stats"><div class="stat"><b>4 SKS</b><span>Pengelolaan Proyek SI</span></div><div class="stat"><b>55</b><span>frame Figma terstruktur</span></div><div class="stat"><b>92</b><span>halaman dokumen SDD</span></div></div>
-      <div class="tgs"><span class="tg">Pengelolaan Proyek SI (4 SKS)</span><span class="tg">Figma</span><span class="tg">UI/UX Design</span><span class="tg">Design System</span><span class="tg">Dokumen SDD</span></div>
-      <div class="acts"><button class="detail" data-p="himpaudi">Lihat detail</button><a class="link" href="https://www.figma.com/design/ThaprloZv785qm5cA30DSQ/HiMPAUDI--MIRACLE-?node-id=7044-630&amp;t=krompKvzT8y9j6bt-1" target="_blank" rel="noopener">Buka di Figma ↗</a></div>
     </div>
   </article>
 
+  <!-- 04. HIMPAUDI -->
+  <article data-cat="uiux" data-id="himpaudi" class="row flip">
+    <div class="wrap row-in">
+      <figure class="sheet shot">
+        <div class="shot-stage light-mat">
+          <img src="./assets/himpaudi_pro_01_beranda.png" alt="Desain Antarmuka HIMPAUDI Bekasi Timur Figma Pro">
+        </div>
+        <div class="tabs" role="tablist">
+          <button role="tab" aria-selected="true" data-img="./assets/himpaudi_pro_01_beranda.png" data-alt="Beranda Portal HIMPAUDI Bekasi Timur Figma Pro" data-cap="Beranda Portal Resmi HIMPAUDI: arsitektur antarmuka baru untuk 38 lembaga PAUD dan 184 pendidik aktif Kecamatan Bekasi Timur.">Beranda</button>
+          <button role="tab" aria-selected="false" data-img="./assets/himpaudi_pro_11_admin_terbit_kta.png" data-alt="Panel Verifikasi dan Penerbitan KTA Digital Guru PAUD" data-cap="Verifikasi &amp; Penerbitan KTA Digital: validasi NIK/NUPTK dengan penomoran resmi otomatis (32.75.02.XXXX) dan pratinjau kartu ber-QR Code.">KTA Digital</button>
+          <button role="tab" aria-selected="false" data-img="./assets/himpaudi_pro_07_user_etiket.png" data-alt="Portal Guru PAUD dan E-Tiket QR Kegiatan" data-cap="Portal Guru &amp; E-Tiket QR Diklat: pemantauan pendaftaran bimtek, riwayat sertifikat, dan e-tiket resmi peserta.">E-Tiket &amp; Guru</button>
+          <button role="tab" aria-selected="false" data-img="./assets/himpaudi_pro_12_admin_scan_qr.png" data-alt="Scanner QR Presensi Peserta Diklat Admin HIMPAUDI" data-cap="Panel Admin &amp; Scanner Presensi QR: pemindaian QR Code peserta saat check-in acara terintegrasi 13 menu kontrol pengurus.">Scanner Admin</button>
+          <button role="tab" aria-selected="false" data-img="./assets/himpaudi_pro_13_design_system.png" data-alt="Design System & Component Library HIMPAUDI Bekasi Timur" data-cap="Sistem Desain HIMPAUDI Figma Pro: palet #2579BE &amp; #F5B700, tipografi Poppins + Inter, dan 100% komponen Native Auto-Layout.">Design System</button>
+        </div>
+        <figcaption>Beranda Portal Resmi HIMPAUDI: arsitektur antarmuka baru untuk 38 lembaga PAUD dan 184 pendidik aktif Kecamatan Bekasi Timur.</figcaption>
+      </figure>
+      <div class="txt">
+        <div class="row-top"><span class="row-idx">04</span><p class="kind">Pengelolaan Proyek SI (4 SKS) • Figma Pro &amp; SDD</p></div>
+        <h3>Sistem Informasi Website HIMPAUDI Bekasi Timur</h3>
+        <p class="hook">Pembaruan antarmuka terstruktur 3 peran untuk HIMPAUDI Cabang Bekasi Timur — mencakup direktori 38 lembaga PAUD, KTA digital ber-QR Code, e-tiket diklat, scanner presensi, dan dokumen SDD 92 halaman.</p>
+        <div class="stats">
+          <div class="stat"><b>71</b><span>layar Figma Auto-Layout</span></div>
+          <div class="stat"><b>4</b><span>alur prototipe terhubung</span></div>
+          <div class="stat"><b>92</b><span>halaman dokumen SDD</span></div>
+        </div>
+        <div class="tgs"><span class="tg">Pengelolaan Proyek SI</span><span class="tg">Figma Auto-Layout</span><span class="tg">Design System</span><span class="tg">KTA &amp; E-Tiket QR</span><span class="tg">Dokumen SDD</span></div>
+        <div class="acts">
+          <button class="detail" data-p="himpaudi">Lihat detail</button>
+          <a class="link" href="https://www.figma.com/design/zJw1JfStvHeKm7YPoN2UJV/HIMPAUDI_Bekasi_Timur_Figma_Pro?node-id=1-1&amp;p=f&amp;t=wjqwnJG7HVCDNLJL-0" target="_blank" rel="noopener">Buka di Figma ↗</a>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- 05. BRANDEDYM -->
   <article data-cat="uiux" data-id="brandedym" class="row">
-    <figure class="sheet shot">
-      <img src="./assets/brandedym_real_dashboard.png" alt="Dashboard sistem persediaan BrandedYM dengan grafik stok dan tabel mutasi">
-      <div class="tabs" role="tablist">
-        <button role="tab" aria-selected="true" data-img="./assets/brandedym_real_dashboard.png" data-alt="Dashboard sistem persediaan BrandedYM" data-cap="Dashboard analitik persediaan: KPI metrik stok riil, grafik mutasi arus barang 6 bulan, dan monitoring stok minimum.">Dashboard</button>
-        <button role="tab" aria-selected="false" data-img="./assets/brandedym_fitur_barang.png" data-alt="Master data pakaian dan barang BrandedYM" data-cap="Master Data Barang: tabel kode SKU, kategori pakaian, satuan, peringatan batas minimum stok, serta tombol aksi CRUD.">Master Barang</button>
-        <button role="tab" aria-selected="false" data-img="./assets/brandedym_fitur_persediaan.png" data-alt="Pencatatan mutasi persediaan masuk dan keluar" data-cap="Transaksi Persediaan: kontrol mutasi stok masuk (supplier) dan keluar (penjualan) dengan status ketersediaan.">Transaksi Stok</button>
-        <button role="tab" aria-selected="false" data-img="./assets/brandedym_fitur_laporan.png" data-alt="Halaman laporan dengan filter tanggal dan ekspor Excel PDF" data-cap="Laporan & Ekspor: filter rentang tanggal dan tipe transaksi, dilengkapi tombol ekspor instan ke Excel dan PDF.">Laporan PDF/Excel</button>
-        <button role="tab" aria-selected="false" data-img="./assets/brandedym_fitur_manajemen_pengguna.png" data-alt="Halaman manajemen akun dan pengguna sistem BrandedYM" data-cap="Manajemen Pengguna: kontrol hak akses multi-user, pembagian role Administrator dan Pimpinan, serta status akun aktif.">Pengguna</button>
+    <div class="wrap row-in">
+      <figure class="sheet shot">
+        <div class="shot-stage light-mat">
+          <img src="./assets/brandedym_dashboard_light.png" alt="Dashboard Tema Terang sistem persediaan BrandedYM dengan valuasi stok dan grafik analitik">
+        </div>
+        <div class="tabs" role="tablist">
+          <button role="tab" aria-selected="true" data-img="./assets/brandedym_dashboard_light.png" data-alt="Dashboard BrandedYM Tema Terang" data-cap="Dashboard Eksekutif: banner valuasi aset inventaris, 4 kartu KPI stok, grafik arus masuk-keluar 6 bulan, dan komposisi kategori.">Dashboard</button>
+          <button role="tab" aria-selected="false" data-img="./assets/brandedym_fitur_persediaan.png" data-alt="Kontrol persediaan dan aksi cepat masuk keluar" data-cap="Persediaan &amp; Aksi Cepat: ringkasan unit gudang, filter server-side status stok kritis, meteran stok, dan tombol + Masuk / − Keluar per SKU.">Persediaan</button>
+          <button role="tab" aria-selected="false" data-img="./assets/brandedym_fitur_barang.png" data-alt="Master data pakaian BrandedYM" data-cap="Master Data Barang: tabel SKU pakaian, kategori, harga jual, meteran batas aman stok, dan pencarian lintas halaman.">Barang</button>
+          <button role="tab" aria-selected="false" data-img="./assets/brandedym_laporan_light.png" data-alt="Halaman laporan mutasi BrandedYM dan ekspor PDF Excel" data-cap="Laporan &amp; Ekspor: 4 ringkasan KPI periode, filter rentang tanggal &amp; kategori, serta ekspor instan ke Microsoft Excel (.xlsx) dan PDF.">Laporan</button>
+          <button role="tab" aria-selected="false" data-img="./assets/brandedym_login_light.png" data-alt="Halaman login split-screen BrandedYM Tema Terang" data-cap="Gerbang Masuk Split-Screen: antarmuka autentikasi modern lengkap dengan tampilkan kata sandi, ingat sesi, dan pemulihan Lupa Kata Sandi.">Login</button>
+        </div>
+        <figcaption>Dashboard Eksekutif: banner valuasi aset inventaris, 4 kartu KPI stok, grafik arus masuk-keluar 6 bulan, dan komposisi kategori.</figcaption>
+      </figure>
+      <div class="txt">
+        <div class="row-top"><span class="row-idx">05</span><p class="kind">Aplikasi web (Laravel &amp; MySQL)</p></div>
+        <h3>BrandedYM, sistem persediaan toko pakaian</h3>
+        <p class="hook">Aplikasi inventaris toko pakaian berdesain Dual-Theme (Gelap &amp; Terang) dengan valuasi stok, pencarian cepat Ctrl+K, peringatan stok menipis otomatis, pemulihan kata sandi, serta ekspor PDF dan Excel.</p>
+        <div class="stats">
+          <div class="stat"><b>2 Tema</b><span>Gelap &amp; Terang adaptif</span></div>
+          <div class="stat sm"><b>PDF + Excel</b><span>ekspor laporan</span></div>
+          <div class="stat sm"><b>Otomatis</b><span>alert stok menipis</span></div>
+        </div>
+        <div class="tgs"><span class="tg">Laravel 13</span><span class="tg">PHP 8.4</span><span class="tg">MySQL</span><span class="tg">Bootstrap 5</span><span class="tg">Chart.js</span><span class="tg">Dual-Theme UI</span></div>
+        <div class="acts"><button class="detail" data-p="brandedym">Lihat detail</button></div>
       </div>
-      <figcaption>Dashboard analitik persediaan: KPI metrik stok riil, grafik mutasi arus barang 6 bulan, dan monitoring stok minimum.</figcaption>
-    </figure>
-    <div class="txt">
-      <p class="kind">Aplikasi web fullstack</p>
-      <h3>BrandedYM, sistem persediaan toko pakaian</h3>
-      <p class="hook">Aplikasi untuk mencatat stok masuk dan keluar di toko pakaian, dengan peringatan otomatis kalau stok hampir habis.</p>
-      <div class="stats"><div class="stat"><b>2</b><span>peran: Admin dan Staff</span></div><div class="stat sm"><b>PDF + Excel</b><span>ekspor laporan</span></div><div class="stat sm"><b>Otomatis</b><span>peringatan stok menipis</span></div></div>
-      <div class="tgs"><span class="tg">Laravel 11</span><span class="tg">PHP 8.4</span><span class="tg">MySQL</span><span class="tg">Bootstrap 5</span><span class="tg">Chart.js</span><span class="tg">Blade</span></div>
-      <div class="acts"><button class="detail" data-p="brandedym">Lihat detail</button></div>
     </div>
   </article>
 
+  <!-- 06. BSTATION (NOW HAS DEDICATED CYBERPUNK THEME!) -->
   <article data-cat="app" data-id="bstation" class="row flip">
-    <figure class="sheet shot">
-      <img src="./assets/bstation_01_dashboard_full.png" alt="Dashboard Bstation & Bilibili Booster Unified View Engine">
-      <div class="tabs" role="tablist">
-        <button role="tab" aria-selected="true" data-img="./assets/bstation_01_dashboard_full.png" data-alt="Dashboard Bstation Booster tema cyberpunk glassmorphic" data-cap="Dashboard Cyberpunk: kontrol glassmorphic lengkap dengan input target video dan monitoring views.">Dashboard</button>
-        <button role="tab" aria-selected="false" data-img="./assets/bstation_03_telemetry_active.png" data-alt="Pemantauan sesi streaming telemetri aktif" data-cap="Sesi Telemetri Aktif: pemantauan otomatisasi views real-time, circular gauges, dan progress bar pemutaran video.">Sesi Aktif</button>
-        <button role="tab" aria-selected="false" data-img="./assets/bstation_02_dashboard_ready.png" data-alt="Status awal sistem dan konfigurasi parameter engine" data-cap="Status Siap: sensor status live terhubung ke OTT gateway, form input URL, dan kalibrasi parameter engine.">Mode Siap</button>
-        <button role="tab" aria-selected="false" data-img="./assets/bstation_04_apk_showcase_wide.png" data-alt="Tampilan Aplikasi Android APK Bstation Booster" data-cap="APK Android Native: antarmuka aplikasi smartphone mandiri berbasis Java Android API 34 untuk simulasi telemetri mobile OTT.">APK Android</button>
-        <button role="tab" aria-selected="false" data-img="./assets/bstation_05_repo_architecture.png" data-alt="Repositori kode sumber Bstation Telemetry Engine di GitHub" data-cap="Arsitektur Sistem: struktur repositori resmi mencakup C# launcher, server Node.js, dan source code APK Android.">Repositori</button>
+    <div class="wrap row-in">
+      <figure class="sheet shot">
+        <div class="shot-stage dark-mat">
+          <img src="./assets/bstation_01_dashboard_full.png" alt="Dashboard Bstation &amp; Bilibili Booster Unified View Engine">
+        </div>
+        <div class="tabs" role="tablist">
+          <button role="tab" aria-selected="true" data-img="./assets/bstation_01_dashboard_full.png" data-alt="Dashboard Bstation Booster tema cyberpunk glassmorphic" data-cap="Dashboard Cyberpunk: kontrol glassmorphic lengkap dengan input target video dan monitoring views.">Dashboard</button>
+          <button role="tab" aria-selected="false" data-img="./assets/bstation_03_telemetry_active.png" data-alt="Pemantauan sesi streaming telemetri aktif" data-cap="Sesi Telemetri Aktif: pemantauan otomatisasi views real-time, circular gauges, dan progress bar pemutaran video.">Sesi Aktif</button>
+          <button role="tab" aria-selected="false" data-img="./assets/bstation_02_dashboard_ready.png" data-alt="Status awal sistem dan konfigurasi parameter engine" data-cap="Status Siap: sensor status live terhubung ke OTT gateway, form input URL, dan kalibrasi parameter engine.">Mode Siap</button>
+          <button role="tab" aria-selected="false" data-img="./assets/bstation_04_apk_showcase_wide.png" data-alt="Tampilan Aplikasi Android APK Bstation Booster" data-cap="APK Android Native: antarmuka aplikasi smartphone mandiri berbasis Java Android API 34 untuk simulasi telemetri mobile OTT.">APK Android</button>
+          <button role="tab" aria-selected="false" data-img="./assets/bstation_05_repo_architecture.png" data-alt="Arsitektur repositori kode sumber Bstation Telemetry Engine" data-cap="Arsitektur Sistem: struktur repositori resmi mencakup C# launcher, server Node.js, dan source code APK Android.">Repositori</button>
+        </div>
+        <figcaption>Dashboard Cyberpunk: kontrol glassmorphic lengkap dengan input target video dan monitoring views.</figcaption>
+      </figure>
+      <div class="txt">
+        <div class="row-top"><span class="row-idx">06</span><p class="kind">Aplikasi Multi-Platform, Network &amp; Protocol Engineering</p></div>
+        <h3>Bstation &amp; Bilibili Views Booster (Telemetry Engine)</h3>
+        <p class="hook">Simulator telemetri protokol streaming video OTT dan aplikasi otomasi multi-platform (Desktop PC &amp; Android APK) untuk analisis penambahan views pada platform Bstation (.tv) dan Bilibili (.com).</p>
+        <div class="stats">
+          <div class="stat"><b>3</b><span>platform (Web, PC C#, APK)</span></div>
+          <div class="stat"><b>100%</b><span>simulasi handshake QoS</span></div>
+          <div class="stat sm"><b>Random</b><span>delay anti-rate limit</span></div>
+        </div>
+        <div class="tgs"><span class="tg">Node.js</span><span class="tg">Android Native (Java)</span><span class="tg">C# .NET</span><span class="tg">Glassmorphic UI</span><span class="tg">OTT Protocol</span></div>
+        <div class="acts"><button class="detail" data-p="bstation">Lihat detail</button></div>
       </div>
-      <figcaption>Dashboard Cyberpunk: kontrol glassmorphic lengkap dengan input target video dan monitoring views.</figcaption>
-    </figure>
-    <div class="txt">
-      <p class="kind">Aplikasi Multi-Platform, Network &amp; Protocol Engineering</p>
-      <h3>Bstation &amp; Bilibili Views Booster (Telemetry Engine)</h3>
-      <p class="hook">Simulator telemetri protokol streaming video OTT dan aplikasi otomasi multi-platform (Desktop PC &amp; Android APK) untuk analisis penambahan views pada platform Bstation (.tv) dan Bilibili (.com).</p>
-      <div class="stats"><div class="stat"><b>3</b><span>platform (Web, PC C#, APK)</span></div><div class="stat"><b>100%</b><span>simulasi handshake QoS</span></div><div class="stat sm"><b>Random</b><span>delay anti-rate limit</span></div></div>
-      <div class="tgs"><span class="tg">Node.js</span><span class="tg">Android Native (Java)</span><span class="tg">C# .NET</span><span class="tg">Glassmorphic UI</span><span class="tg">OTT Protocol</span></div>
-      <div class="acts"><button class="detail" data-p="bstation">Lihat detail</button></div>
     </div>
   </article>
 
-  <article data-cat="konten" data-id="fmvp" class="row flip">
-    <figure class="sheet shot poster">
-      <img src="./assets/alter_ego_ares_pmdc.jpg" alt="Poster Super Team Alter Ego Ares 144 Points PMDC x PMPL ID Spring 2026">
-      <div class="tabs" role="tablist">
-        <button role="tab" aria-selected="true" data-pane="ares" data-img="./assets/alter_ego_ares_pmdc.jpg" data-alt="Poster Super Team Alter Ego Ares (144 Points PMPL Week 3)" data-cap="Alter Ego Ares (144 Poin Week 3): aksi ground smash berapi, suar airdrop merah, buggy tempur, dan trofi Golden Helmet PUBG Mobile.">Alter Ego Ares (144 Pts)</button>
-        <button role="tab" aria-selected="false" data-pane="boom" data-img="./assets/fmvp_poster.png" data-alt="Poster FMVP 2026 PMPL ID Spring Final untuk BOOM Esports" data-cap="BOOM Esports (Final MVP): perayaan pemain terbaik PMPL ID Spring dengan atmosfer rim-light hutan malam, supercar, dan grading ungu-emas.">BOOM Esports (FMVP)</button>
-      </div>
-      <figcaption>Alter Ego Ares (144 Poin Week 3): aksi ground smash berapi, suar airdrop merah, buggy tempur, dan trofi Golden Helmet PUBG Mobile.</figcaption>
-    </figure>
-    <div class="txt">
-      <!-- Panel 1: Alter Ego Ares -->
-      <div class="poster-pane" data-pane="ares">
-        <p class="kind">PUBG Mobile Design Challenge S2 • Generative AI &amp; Directed Pose Synthesis</p>
-        <h3>Poster Super Team Alter Ego Ares</h3>
-        <p class="hook">Karya poster resmi bertema &quot;Super Team Back in Action&quot; (144 Poin Week 3). Diproduksi melalui alur kerja AI generatif terarah: merekayasa pose dinamis para atlet via AI pose transfer, menyusun staging multi-subjek secara presisi, lalu menyatukan pencahayaan api medan tempur secara generatif (image-to-image).</p>
-        <div class="stats swatches">
-          <div class="stat"><i style="background:#e63946"></i><span>Merah jersey</span></div>
-          <div class="stat"><i style="background:#ffb703"></i><span>Emas trofi</span></div>
-          <div class="stat"><i style="background:#15181f"></i><span>Charcoal gelap</span></div>
+  <!-- 07. ESPORTS POSTER -->
+  <article data-cat="konten" data-id="fmvp" class="row">
+    <div class="wrap row-in">
+      <figure class="sheet shot poster">
+        <div class="shot-stage poster-stage">
+          <img src="./assets/alter_ego_ares_pmdc.jpg" alt="Poster Super Team Alter Ego Ares 144 Points PMDC x PMPL ID Spring 2026">
         </div>
-        <div class="tgs">
-          <span class="tg">Generative AI</span>
-          <span class="tg">AI Pose Transfer</span>
-          <span class="tg">Multi-Subject Staging</span>
-          <span class="tg">Image-to-Image Blending</span>
-          <span class="tg">Esports Branding</span>
-          <span class="tg">Tipografi Statistik</span>
+        <div class="tabs" role="tablist">
+          <button role="tab" aria-selected="true" data-pane="ares" data-img="./assets/alter_ego_ares_pmdc.jpg" data-alt="Poster Super Team Alter Ego Ares (144 Points PMPL Week 3)" data-cap="Alter Ego Ares (144 Poin Week 3): aksi ground smash berapi, suar airdrop merah, buggy tempur, dan trofi Golden Helmet PUBG Mobile.">Alter Ego Ares (144 Pts)</button>
+          <button role="tab" aria-selected="false" data-pane="boom" data-img="./assets/fmvp_poster.png" data-alt="Poster FMVP 2026 PMPL ID Spring Final untuk BOOM Esports" data-cap="BOOM Esports (Final MVP): perayaan pemain terbaik PMPL ID Spring dengan atmosfer rim-light hutan malam, supercar, dan grading ungu-emas.">BOOM Esports (FMVP)</button>
+        </div>
+        <figcaption>Alter Ego Ares (144 Poin Week 3): aksi ground smash berapi, suar airdrop merah, buggy tempur, dan trofi Golden Helmet PUBG Mobile.</figcaption>
+      </figure>
+      <div class="txt">
+        <div class="poster-pane" data-pane="ares">
+          <div class="row-top"><span class="row-idx">07</span><p class="kind">PUBG Mobile Design Challenge S2 • Directed Generative AI</p></div>
+          <h3>Poster Super Team Alter Ego Ares</h3>
+          <p class="hook">Karya poster resmi bertema &quot;Super Team Back in Action&quot; (144 Poin Week 3). Diproduksi melalui alur kerja AI generatif terarah: rekayasa pose dinamis via AI pose transfer, staging multi-subjek, lalu image-to-image lighting synthesis.</p>
+          <div class="stats swatches">
+            <div class="stat"><i style="background:#e63946"></i><span>Merah jersey</span></div>
+            <div class="stat"><i style="background:#ffb703"></i><span>Emas trofi</span></div>
+            <div class="stat"><i style="background:#15181f"></i><span>Charcoal gelap</span></div>
+          </div>
+          <div class="tgs"><span class="tg">Generative AI</span><span class="tg">AI Pose Transfer</span><span class="tg">Multi-Subject Staging</span><span class="tg">Image-to-Image Blending</span><span class="tg">Esports Branding</span></div>
+          <div class="acts">
+            <button class="detail" data-p="ares_pmdc">Lihat detail</button>
+            <a class="link" href="https://www.instagram.com/spidiron/" target="_blank" rel="noopener">Instagram @spidiron ↗</a>
+          </div>
+        </div>
+
+        <div class="poster-pane" data-pane="boom" hidden>
+          <div class="row-top"><span class="row-idx">07</span><p class="kind">PUBG Mobile Design Challenge S2 • Directed Generative AI</p></div>
+          <h3>Poster Final MVP BOOM Esports</h3>
+          <p class="hook">Poster perayaan pemain terbaik Final MVP 2026 PMPL ID Spring. Memanfaatkan manipulasi pose heroik berbasis AI, komposisi supercar dan hutan malam, serta grading rim-light ungu-emas secara generatif.</p>
+          <div class="stats swatches">
+            <div class="stat"><i style="background:#4b2a7a"></i><span>Ungu gelap</span></div>
+            <div class="stat"><i style="background:#8a1c2b"></i><span>Merah tua</span></div>
+            <div class="stat"><i style="background:#d4a63a"></i><span>Emas</span></div>
+          </div>
+          <div class="tgs"><span class="tg">Generative AI</span><span class="tg">AI Pose Manipulation</span><span class="tg">Cinematic Rim-Light</span><span class="tg">Image-to-Image Synthesis</span><span class="tg">Esports Branding</span></div>
+          <div class="acts">
+            <button class="detail" data-p="fmvp">Lihat detail</button>
+            <a class="link" href="https://www.instagram.com/spidiron/" target="_blank" rel="noopener">Instagram @spidiron ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- 08. GEOLOGIKA -->
+  <article data-cat="konten" data-id="geologika" class="row flip">
+    <div class="wrap row-in">
+      <figure class="sheet vsheet" data-ch="0">
+        <div class="vstage"></div>
+        <div class="vlist" hidden></div>
+        <figcaption></figcaption>
+      </figure>
+      <div class="txt">
+        <div class="row-top"><span class="row-idx">08</span><p class="kind">Channel YouTube, sains dan geologi</p></div>
+        <div class="chead">
+          <img class="clogo" src="./assets/geologika/logo_sm.jpg" alt="Logo GeoLogika" width="56" height="56">
+          <div>
+            <h3>GeoLogika</h3>
+            <p class="handle"><span data-handle>@GeoLogikaOfficial</span>, <span data-vcount>3</span> video</p>
+          </div>
+        </div>
+        <p class="hook">Dokumenter sains dan geologi Indonesia, diarahkan lewat riset &amp; prompt dan dikerjakan oleh AI agent.</p>
+        <div class="roles">
+          <div class="role me"><b>Pengarah</b><div class="tgs"><span class="tg">Riset</span><span class="tg">Struktur naskah</span><span class="tg">Prompt</span><span class="tg">Verifikasi fakta</span></div></div>
+          <div class="role ai"><b>AI agent</b><div class="tgs"><span class="tg">Sinkron audio Faster-Whisper</span><span class="tg">Composite visual</span><span class="tg">Kinetic typography</span></div></div>
         </div>
         <div class="acts">
-          <button class="detail" data-p="ares_pmdc">Lihat detail</button>
-          <a class="link" href="https://www.instagram.com/spidiron/" target="_blank" rel="noopener">Instagram @spidiron ↗</a>
+          <button class="detail" data-p="geologika">Lihat detail</button>
+          <a class="yt-channel-link" href="https://www.youtube.com/@GeoLogikaOfficial" target="_blank" rel="noopener">Buka channel ↗</a>
         </div>
       </div>
+    </div>
+  </article>
 
-      <!-- Panel 2: BOOM Esports FMVP -->
-      <div class="poster-pane" data-pane="boom" hidden>
-        <p class="kind">PUBG Mobile Design Challenge S2 • Generative AI &amp; Cinematic Lighting</p>
-        <h3>Poster Final MVP BOOM Esports</h3>
-        <p class="hook">Poster perayaan pemain terbaik Final MVP 2026 PMPL ID Spring. Memanfaatkan manipulasi pose karakter berbasis AI untuk gestur heroik, menyusun komposisi supercar dan latar hutan malam, lalu menyelaraskan pencahayaan rim-light dan grading ungu-emas secara generatif.</p>
-        <div class="stats swatches">
-          <div class="stat"><i style="background:#4b2a7a"></i><span>Ungu gelap</span></div>
-          <div class="stat"><i style="background:#8a1c2b"></i><span>Merah tua</span></div>
-          <div class="stat"><i style="background:#d4a63a"></i><span>Emas</span></div>
+  <!-- 09. LEMMINOID -->
+  <article data-cat="konten" data-id="lemminoid" class="row">
+    <div class="wrap row-in">
+      <figure class="sheet vsheet" data-ch="1">
+        <div class="vstage"></div>
+        <div class="vlist" hidden></div>
+        <figcaption></figcaption>
+      </figure>
+      <div class="txt">
+        <div class="row-top"><span class="row-idx">09</span><p class="kind">Channel YouTube, dokumenter investigatif</p></div>
+        <div class="chead">
+          <img class="clogo" src="./assets/lemminoid/logo_sm.jpg" alt="Logo Lemminoid" width="56" height="56">
+          <div>
+            <h3>Lemminoid</h3>
+            <p class="handle"><span data-handle>@Lemminoid</span>, <span data-vcount>2</span> video</p>
+          </div>
         </div>
-        <div class="tgs">
-          <span class="tg">Generative AI</span>
-          <span class="tg">AI Pose Manipulation</span>
-          <span class="tg">Cinematic Rim-Light</span>
-          <span class="tg">Image-to-Image Synthesis</span>
-          <span class="tg">Esports Branding</span>
-          <span class="tg">Tipografi Statistik</span>
+        <p class="hook">Dokumenter investigatif yang memadukan footage nyata dengan animasi 2D. Animasinya ditulis AI lewat kode.</p>
+        <div class="roles">
+          <div class="role me"><b>Pengarah</b><div class="tgs"><span class="tg">Narasi investigatif</span><span class="tg">Riset data geopolitik</span><span class="tg">Arahan animasi</span></div></div>
+          <div class="role ai"><b>AI agent</b><div class="tgs"><span class="tg">Kode animasi React + Remotion</span><span class="tg">Tata visual</span><span class="tg">Grafik data dan peta</span></div></div>
         </div>
         <div class="acts">
-          <button class="detail" data-p="fmvp">Lihat detail</button>
-          <a class="link" href="https://www.instagram.com/spidiron/" target="_blank" rel="noopener">Instagram @spidiron ↗</a>
+          <button class="detail" data-p="lemminoid">Lihat detail</button>
+          <a class="yt-channel-link" href="https://www.youtube.com/@Lemminoid" target="_blank" rel="noopener">Buka channel ↗</a>
         </div>
       </div>
-    </div>
-  </article>
-
-  <article data-cat="konten" data-id="geologika" class="row">
-    <figure class="sheet vsheet" data-ch="0">
-      <div class="vstage"></div>
-      <div class="vlist" hidden></div>
-      <figcaption></figcaption>
-    </figure>
-    <div class="txt">
-      <p class="kind">Channel YouTube, sains dan geologi</p>
-      <div class="chead"><img class="clogo" src="./assets/geologika/logo_sm.jpg" alt="Logo GeoLogika" width="56" height="56"><div><h3>GeoLogika</h3><p class="handle"><span data-handle>@GeoLogikaOfficial</span>, <span data-vcount>3</span> video</p></div></div>
-      <p class="hook">Dokumenter sains dan geologi Indonesia, diarahkan lewat prompt dan dikerjakan oleh AI agent.</p>
-      <div class="roles">
-        <div class="role me"><b>Pengarah</b><div class="tgs"><span class="tg">Riset</span><span class="tg">Struktur naskah</span><span class="tg">Prompt</span><span class="tg">Verifikasi fakta</span></div></div>
-        <div class="role ai"><b>AI agent</b><div class="tgs"><span class="tg">Sinkron audio Faster-Whisper</span><span class="tg">Composite visual</span><span class="tg">Kinetic typography</span></div></div>
-      </div>
-      <div class="acts"><button class="detail" data-p="geologika">Lihat detail</button><a class="yt-channel-link" href="https://www.youtube.com/@GeoLogikaOfficial" target="_blank" rel="noopener">Buka channel ↗</a></div>
-    </div>
-  </article>
-
-  <article data-cat="konten" data-id="lemminoid" class="row flip">
-    <figure class="sheet vsheet" data-ch="1">
-      <div class="vstage"></div>
-      <div class="vlist" hidden></div>
-      <figcaption></figcaption>
-    </figure>
-    <div class="txt">
-      <p class="kind">Channel YouTube, dokumenter investigatif</p>
-      <div class="chead"><img class="clogo" src="./assets/lemminoid/logo_sm.jpg" alt="Logo Lemminoid" width="56" height="56"><div><h3>Lemminoid</h3><p class="handle"><span data-handle>@Lemminoid</span>, <span data-vcount>2</span> video</p></div></div>
-      <p class="hook">Dokumenter investigatif yang memadukan footage nyata dengan animasi 2D. Animasinya ditulis AI lewat kode.</p>
-      <div class="roles">
-        <div class="role me"><b>Pengarah</b><div class="tgs"><span class="tg">Narasi investigatif</span><span class="tg">Riset data geopolitik</span><span class="tg">Arahan animasi</span></div></div>
-        <div class="role ai"><b>AI agent</b><div class="tgs"><span class="tg">Kode animasi React + Remotion</span><span class="tg">Tata visual</span><span class="tg">Grafik data dan peta</span></div></div>
-      </div>
-      <div class="acts"><button class="detail" data-p="lemminoid">Lihat detail</button><a class="yt-channel-link" href="https://www.youtube.com/@Lemminoid" target="_blank" rel="noopener">Buka channel ↗</a></div>
     </div>
   </article>
 </section>
 
+<!-- ===== 03. RUANG PRESENTASI ===== -->
 <section id="studio" class="studio">
-  <h2>Ruang presentasi</h2>
-  <p class="lead">Rancangan ditampilkan layar demi layar, seperti presentasi ke klien. Pilih proyek, lalu klik panah atau thumbnail untuk pindah layar. Tiap layar dilengkapi catatan alasan desainnya.</p>
-  <div class="ptabs" id="ptabs" role="group" aria-label="Pilih proyek"></div>
-  <div class="stage" id="stage" tabindex="0" aria-label="Penampil presentasi desain. Tombol panah kiri dan kanan untuk berganti layar."></div>
+  <div class="wrap">
+    <h2>Ruang presentasi</h2>
+    <p class="lead">Rancangan ditampilkan layar demi layar, seperti presentasi ke klien. Pilih proyek, lalu klik panah atau thumbnail untuk pindah layar. Tiap layar dilengkapi catatan alasan desainnya.</p>
+    <div class="ptabs" id="ptabs" role="group" aria-label="Pilih proyek"></div>
+    <div class="stage" id="stage" tabindex="0" aria-label="Penampil presentasi desain. Tombol panah kiri dan kanan untuk berganti layar."></div>
+  </div>
 </section>
 
-<section id="latar" class="bg latar">
-  <h2>Latar</h2>
-  <p class="lead">Dari jurusan MIPA di SMA, lanjut kuliah Sistem Informasi, lalu sertifikasi BNSP.</p>
-  <ol class="tl" id="tl">
-    <li class="tli" style="--c:var(--heat)"><span class="node"></span>
-      <div class="yr"><b>2026</b><span>Sertifikasi</span></div>
-      <div class="tc"><h3>Junior Web Programmer, BNSP</h3><p class="org">Badan Nasional Sertifikasi Profesi</p>
-        <p>Lulus uji kompetensi dengan hasil Kompeten.</p>
-        <div class="units" role="img" aria-label="8 dari 8 unit kompeten"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i></div><p class="ulab">8 dari 8 unit dinyatakan Kompeten</p><p class="plab">Pelatihan di jalur ini</p><div class="tgs"><span class="tg">Basic Web Application Design</span><span class="tg">Basic Web Application Development</span></div></div></li>
-    <li class="tli" style="--c:var(--blue)"><span class="node"></span>
-      <div class="yr"><b>2022 sampai 2026</b><span>Kuliah</span></div>
-      <div class="tc"><h3>S1 Sistem Informasi</h3><p class="org">Universitas Gunadarma</p>
-        <div class="meter" role="img" aria-label="IPK 3,72 dari 4,00"><div class="mt"><span>IPK</span><b>3,72 / 4,00</b></div><div class="mbar"><i style="--w:93%"></i></div></div><p class="ulab">152 SKS, 74 mata kuliah, skripsi bernilai A</p>
-        <div class="tgs"><span class="tg">Pengelolaan Proyek Sistem Informasi (4 SKS)</span><span class="tg">Fundamental Desktop Programming</span><span class="tg">Fundamental Web Programming</span><span class="tg">Java Programming for Beginner</span><span class="tg">Java for Intermediate</span><span class="tg">Building Website using HTML 5</span><span class="tg">Go-Lang for Beginner</span></div>
-        <div class="acts"><button class="detail" type="button" data-doc="s1">Lihat rangkuman nilai (3 halaman)</button></div></div></li>
-    <li class="tli" style="--c:var(--sun)"><span class="node"></span>
-      <div class="yr"><b>2019 sampai 2022</b><span>SMA</span></div>
-      <div class="tc"><h3>MIPA, SMA KORPRI Bekasi</h3><p class="org">Jurusan Sains dan Matematika</p>
-        <div class="meter" role="img" aria-label="Rata-rata nilai ujian 91,63 dari 100"><div class="mt"><span>Rata-rata nilai ujian</span><b>91,63 / 100</b></div><div class="mbar"><i style="--w:91.63%"></i></div></div>
-        <div class="acts"><button class="detail" type="button" data-doc="sma">Lihat ijazah dan daftar nilai (2 halaman)</button></div></div></li>
-  </ol>
+<!-- ===== 04. LATAR (2-COL CLEAN EDITORIAL LAYOUT, SIGNATURE SKY BLUE) ===== -->
+<section id="latar" class="latar">
+  <div class="wrap latar-layout">
+    <div class="latar-side">
+      <h2>Latar</h2>
+      <p class="lead">Dari jurusan MIPA di SMA, lanjut kuliah S1 Sistem Informasi di Universitas Gunadarma, hingga lulus uji kompetensi nasional BNSP.</p>
+      <div class="latar-card-meta">
+        <div><small>Gelar</small><b>S1 Sistem Informasi · IPK 3,72</b></div>
+        <div><small>Sertifikasi</small><b>BNSP Junior Web Programmer</b></div>
+        <div><small>Domisili</small><b>Babelan, Bekasi · Jabodetabek / Remote</b></div>
+      </div>
+    </div>
+
+    <ol class="tl" id="tl">
+      <li class="tli" style="--c:var(--heat)">
+        <span class="node" aria-hidden="true"></span>
+        <div class="tc">
+          <div class="tc-top">
+            <b class="yr-txt">2026</b>
+            <span class="yr-pill">Sertifikasi</span>
+          </div>
+          <h3>Junior Web Programmer, BNSP</h3>
+          <p class="org">Badan Nasional Sertifikasi Profesi</p>
+          <p class="tc-p">Lulus uji kompetensi standar industri dengan hasil Kompeten di seluruh unit.</p>
+          <div class="mt"><span>Unit kompetensi</span><b>8 / 8 Kompeten</b></div>
+          <div class="units" role="img" aria-label="8 dari 8 unit kompeten">
+            <i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i>
+          </div>
+          <p class="plab">Pelatihan di jalur ini</p>
+          <div class="tgs"><span class="tg">Basic Web Application Design</span><span class="tg">Basic Web Application Development</span></div>
+        </div>
+      </li>
+
+      <li class="tli" style="--c:var(--blue)">
+        <span class="node" aria-hidden="true"></span>
+        <div class="tc">
+          <div class="tc-top">
+            <b class="yr-txt">2022 — 2026</b>
+            <span class="yr-pill on-dark">Kuliah</span>
+          </div>
+          <h3>S1 Sistem Informasi</h3>
+          <p class="org">Universitas Gunadarma</p>
+          <div class="meter" role="img" aria-label="IPK 3,72 dari 4,00">
+            <div class="mt"><span>IPK</span><b>3,72 / 4,00</b></div>
+            <div class="mbar"><i style="--w:93%"></i></div>
+          </div>
+          <p class="ulab">152 SKS, 74 mata kuliah, skripsi Chatbot RAG bernilai A</p>
+          <div class="tgs">
+            <span class="tg">Pengelolaan Proyek Sistem Informasi (4 SKS)</span>
+            <span class="tg">Fundamental Desktop Programming</span>
+            <span class="tg">Fundamental Web Programming</span>
+            <span class="tg">Java Beginner &amp; Intermediate</span>
+            <span class="tg">Building Website using HTML 5</span>
+            <span class="tg">Go-Lang for Beginner</span>
+          </div>
+          <div class="acts"><button class="detail" type="button" data-doc="s1">Lihat rangkuman nilai (3 halaman)</button></div>
+        </div>
+      </li>
+
+      <li class="tli" style="--c:var(--sun)">
+        <span class="node" aria-hidden="true"></span>
+        <div class="tc">
+          <div class="tc-top">
+            <b class="yr-txt">2019 — 2022</b>
+            <span class="yr-pill">SMA</span>
+          </div>
+          <h3>MIPA, SMA KORPRI Bekasi</h3>
+          <p class="org">Jurusan Sains dan Matematika</p>
+          <div class="meter" role="img" aria-label="Rata-rata nilai ujian 91,63 dari 100">
+            <div class="mt"><span>Rata-rata nilai ujian</span><b>91,63 / 100</b></div>
+            <div class="mbar"><i style="--w:91.63%"></i></div>
+          </div>
+          <div class="acts"><button class="detail" type="button" data-doc="sma">Lihat ijazah dan daftar nilai (2 halaman)</button></div>
+        </div>
+      </li>
+    </ol>
+  </div>
 </section>
 
+<!-- ===== 05. SERTIFIKAT (BNSP SPOTLIGHT + BALANCED 4x2 GRID) ===== -->
 <section id="sertifikat" class="certsec">
-  <h2>Sertifikat</h2>
-  <p class="lead">Sertifikat dan pelatihan yang pernah diikuti. Klik kartunya untuk melihat lebih besar.</p>
-  <div class="chips" id="certfilter" role="group" aria-label="Filter sertifikat"></div>
-  <div class="certs" id="certs"></div>
-  <button class="detail" id="certmore" hidden>Lihat semua</button>
+  <div class="wrap">
+    <h2>Sertifikat</h2>
+    <p class="lead">Sertifikat kompetensi dan pelatihan yang pernah diikuti. Klik kartunya untuk melihat lebih besar.</p>
+    <div class="chips" id="certfilter" role="group" aria-label="Filter sertifikat"></div>
+    <div id="certspot" class="cert-spot-wrap"></div>
+    <div class="certs" id="certs"></div>
+    <div class="cert-more-wrap">
+      <button class="detail" id="certmore" hidden>Lihat semua</button>
+    </div>
+  </div>
 </section>
 
+<!-- ===== 06. KONTAK ===== -->
 <section id="kontak" class="contact">
-  <div class="ct-in">
+  <div class="wrap ct-in">
     <h2>Kontak</h2>
-    <p class="lead">Terbuka untuk kolaborasi, proyek, dan peluang kerja di bidang web, UI/UX, dan konten. Berdomisili di Babelan, Bekasi; bisa bekerja di Jabodetabek atau remote.</p>
+    <p class="lead">Terbuka untuk kolaborasi, proyek, dan peluang kerja di bidang AI/RAG, web, UI/UX, dan konten. Berdomisili di Babelan, Bekasi; bisa bekerja di Jabodetabek atau remote.</p>
     <div class="ct-grid">
-      <a class="ct-card" style="--c:var(--sun)" href="mailto:putrayama63@gmail.com"><small>Email</small><b>putrayama63@gmail.com</b><span>Kirim email →</span></a>
-      <a class="ct-card" style="--c:var(--heat)" href="https://wa.me/6281514713206" target="_blank" rel="noopener"><small>WhatsApp</small><b>+62 815-1471-3206</b><span>Buka chat →</span></a>
-      <a class="ct-card" style="--c:var(--blue)" href="./assets/CV_ATS_MUHAMMAD_THUFEIL_PUTRAYAMA.pdf" download><small>CV</small><b>Unduh CV</b><span>Format PDF →</span></a>
+      <div class="ct-card" style="--c:var(--sun)">
+        <a class="ct-main" href="mailto:putrayama63@gmail.com">
+          <small>Email</small>
+          <b>putrayama63@gmail.com</b>
+          <span>Kirim email →</span>
+        </a>
+        <button type="button" class="ct-copy" id="btnCopyEmail" data-copy="putrayama63@gmail.com">Salin</button>
+      </div>
+      <a class="ct-card ct-link-card" style="--c:var(--heat)" href="https://wa.me/6281514713206" target="_blank" rel="noopener">
+        <small>WhatsApp</small>
+        <b>+62 815-1471-3206</b>
+        <span>Buka chat →</span>
+      </a>
+      <a class="ct-card ct-link-card" style="--c:var(--blue)" href="./assets/CV_ATS_MUHAMMAD_THUFEIL_PUTRAYAMA.pdf" download>
+        <small>CV</small>
+        <b>Unduh CV</b>
+        <span>Format PDF →</span>
+      </a>
+    </div>
+
+    <div class="ct-socials" aria-label="Media sosial dan channel">
+      <a href="https://www.youtube.com/@GeoLogikaOfficial" target="_blank" rel="noopener">YouTube GeoLogika ↗</a>
+      <a href="https://www.youtube.com/@Lemminoid" target="_blank" rel="noopener">YouTube Lemminoid ↗</a>
+      <a href="https://www.instagram.com/spidiron/" target="_blank" rel="noopener">Instagram @spidiron ↗</a>
     </div>
   </div>
 </section>
 </main>
-<footer>© 2026 Muhammad Thufeil Putrayama</footer>
+
+<footer>
+  <div class="wrap ft-in">
+    <span>© 2026 Muhammad Thufeil Putrayama</span>
+    <span>Babelan, Bekasi · HTML, CSS &amp; JavaScript murni</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Mode presentasi pratinjau gambar layar penuh" hidden>
   <button class="lightbox-close" id="lbClose" aria-label="Tutup pratinjau">×</button>
   <button class="lightbox-nav lb-prev" id="lbPrev" aria-label="Layar sebelumnya" title="Layar sebelumnya (Panah Kiri)">‹</button>
@@ -309,10 +574,15 @@
     <div id="lbCap" class="lightbox-cap"></div>
   </div>
 </div>
-<dialog id="dlg" aria-labelledby="dt"><button class="x modal-close" id="dx" aria-label="Tutup">×</button><div id="dbody"></div></dialog>
-<script src="./app.js"></script>
-<script src="./data.js"></script>
-<script src="./showcase.js"></script>
-<script src="./chatbot.js?v=20261102g"></script>
+
+<dialog id="dlg" aria-labelledby="dt">
+  <button class="x modal-close" id="dx" aria-label="Tutup">×</button>
+  <div id="dbody"></div>
+</dialog>
+
+<script src="./app.js?v=20261128g"></script>
+<script src="./data.js?v=20261128g"></script>
+<script src="./showcase.js?v=20261128g"></script>
+<script src="./chatbot.js?v=20261128g"></script>
 </body>
 </html>

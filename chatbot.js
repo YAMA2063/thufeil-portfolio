@@ -45,7 +45,15 @@ var PROMPTS = [
 ];
 
 window.PortfolioChat = { handler: null };
-var hist = [], busy = false, tipShown = false, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+var hist = [], busy = false, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+var TIP_STORAGE_KEY = 'thufeil_chat_tip_seen';
+var tipShowTimer = null, tipHideTimer = null;
+function hasSeenTip() {
+  try { return sessionStorage.getItem(TIP_STORAGE_KEY) === '1'; } catch (e) { return false; }
+}
+function markTipSeen() {
+  try { sessionStorage.setItem(TIP_STORAGE_KEY, '1'); } catch (e) {}
+}
 
 // ===== SYSTEM PROMPT & STRICT GUARDRAILS =====
 var SYSTEM_PROMPT = `Kamu adalah "Asisten Thufeil", AI resmi yang mewakili portofolio profesional Muhammad Thufeil Putrayama.
@@ -79,11 +87,10 @@ KNOWLEDGE BASE PORTOFOLIO THUFEIL:
    - Backend: Python FastAPI, Groq API (LLaMA 3.3 70B), Google Gemini failover, enkripsi JWT, Bcrypt, rotasi 3 API Key.
    - Hasil Uji (30 skenario): Akurasi 86.67%, bebas halusinasi 90.00%, respons 4.81 detik, Hit Rate@5 76.7%.
 
-3. UI/UX — PORTAL HIMPAUDI BEKASI TIMUR (MIRACLE, 4 SKS):
-   - Peran: Lead UI/UX Designer menaungi 48 lembaga PAUD & 126+ guru.
-   - 55 frame master Figma (Portal Publik, Guru PAUD, Panel Admin).
-   - Fitur Unggulan: KTA Digital dengan QR Code validasi keanggotaan & absensi presensi diklat, manajemen tiket diklat, direktori PAUD.
-   - Software Design Document (SDD) teknis 92 halaman. Link Figma publik tersedia di web.
+3. UI/UX — PORTAL HIMPAUDI BEKASI TIMUR (MIRACLE, 4 SKS — EDISI FIGMA PRO):
+   - Peran: Lead UI/UX Designer menaungi 38 lembaga PAUD (SPS, KB, TPA) & 184 pendidik aktif.
+   - Versi terbaru (HIMPAUDI_Bekasi_Timur_Figma_Pro): 71 frame master Figma (1 Design System 100% Native Auto-Layout, 61 layar Desktop 3 peran, 9 layar Mobile 390px) dengan 4 alur prototipe interaktif.
+   - Fitur Unggulan: KTA Digital ber-QR Code format resmi 32.75.02.XXXX, E-Tiket QR diklat, Scanner Presensi QR Admin, Direktori 38 PAUD, 13 menu kontrol admin, serta dokumen SDD 92 halaman. Link Figma Pro terbaru tersedia di web.
 
 4. YOUTUBE DOKUMENTER — GEOLOGIKA & LEMMINOID (AI AUTOMATION PIPELINE):
    - Thufeil memproduksi channel dokumenter edukasi dengan alur Directed AI Agent Pipeline:
@@ -92,21 +99,21 @@ KNOWLEDGE BASE PORTOFOLIO THUFEIL:
    - Jadi bukan prompt sembarangan, melainkan otomasi pipeline kode dan AI terarah.
 
 5. PROYEK LAINNYA:
-   - UI/UX Platform Kas RT 02: Design Thinking 5 tahap, QRIS instan, transparansi kas, Maze Usability Testing 100% Task Completion Rate (17 responden).
-   - Fullstack BrandedYM: Inventaris pakaian Laravel 11, PHP 8.4, tren Chart.js 6 bulan, auto safety stock alert.
+   - UI/UX Platform Kas RT 02 (Versi Awal): Design Thinking 5 tahap, QRIS instan, transparansi kas, Maze Usability Testing 100% Task Completion Rate (17 responden).
+   - UI/UX Redesain Iuran & Kas RT 002 (Edisi Prestige — Iuran_Kas_RT002_REDESAIN): Pembaruan total dari versi awal ke gaya Luminous Porcelain, Floating Pill Navigation, 57 frame Figma Auto-Layout (1 Design System, 35 layar Desktop, 21 layar Mobile 390px), 3 alur prototipe, Paspor Iuran 12 bulan & Panel Verifikasi Bendahara.
+   - Aplikasi Web BrandedYM (Laravel & MySQL): Inventaris pakaian PHP 8.4 dengan UI Dual-Theme (Terang & Gelap), valuasi stok, pencarian cepat Ctrl+K, lonceng alert stok menipis, lupa kata sandi, dan ekspor PDF/Excel.
    - Bstation Booster: Riset telemetri streaming OTT (C# .NET desktop, Node.js, APK Android Java).
    - Poster Esports PMDC S2: Directed Generative AI pose transfer & relighting.
 
 6. SERTIFIKASI & PENDIDIKAN:
-   - Sertifikasi Profesi Nasional BNSP (2026): Junior Web Programmer (KOMPETEN 8 unit standar industri).
-   - Aptitude Test Gunadarma (2026).
+   - Sertifikasi Profesi Nasional BNSP (2026): Junior Web Programmer (No. Reg. TIK.705.01351.2026 / No. 62019 2514 5 0025680 2026, KOMPETEN 8/8 unit SKKNI, berlaku 3 tahun sejak 15 Juli 2026 oleh LSP Universitas Gunadarma).
+   - Aptitude Test Gunadarma (Juli 2026).
    - SMA KORPRI Bekasi (MIPA, rata-rata ujian 91.63).
 
 7. KONTAK & REKRUTMEN:
    - WhatsApp: +62 815-1471-3206 (klik tombol kontak di web)
    - Email: putrayama63@gmail.com
-   - LinkedIn: linkedin.com/in/thufeil | GitHub: github.com/YAMA2063
-   - Unduh CV ATS: PDF 4.1 KB terbaru langsung lewat tombol "Unduh CV" di navbar & footer web.`;
+   - Unduh CV ATS: PDF ATS 1 halaman terbaru langsung lewat tombol "Unduh CV" di navbar & bagian kontak web.`;
 
 // ===== 1. CALL GROQ AI (ULTRA-FAST LPU INFERENCE < 1s) =====
 function callGroqAI(userText, historyList) {
@@ -245,7 +252,7 @@ function fallbackConversationalAnswer(rawQuery) {
 
   // Sapaan & Obrolan Santai
   if (/^(halo|hai|hi|hey|hello|pagi|siang|sore|malam|p\b|assalamu)/i.test(q)) {
-    return 'Halo! Senang bisa ngobrol sama kamu. Saya asisten virtual resmi Muhammad Thufeil Putrayama.\n\nKamu bisa tanya-tanya santai seputar karya Thufeil, misalnya skripsi Chatbot RAG BAAK, desain 55 layar Figma HIMPAUDI, channel YouTube GeoLogika, sampai info kontak dan CV-nya. Ada yang bikin kamu penasaran?';
+    return 'Halo! Senang bisa ngobrol sama kamu. Saya asisten virtual resmi Muhammad Thufeil Putrayama.\n\nKamu bisa tanya-tanya santai seputar karya Thufeil, misalnya skripsi Chatbot RAG BAAK, desain 71 layar Figma Pro HIMPAUDI, redesain Prestige Kas RT 002, channel YouTube GeoLogika, sampai info kontak dan CV-nya. Ada yang bikin kamu penasaran?';
   }
 
   if (/^(kamu siapa|siapa kamu|lu siapa|asisten siapa|bot siapa)/i.test(q)) {
@@ -267,18 +274,23 @@ function fallbackConversationalAnswer(rawQuery) {
   }
 
   // UI/UX HIMPAUDI & Figma
-  if (/himpaudi|miracle|figma|kta|guru paud|sdd/i.test(q)) {
-    return 'Proyek HIMPAUDI Bekasi Timur ini proyek besar (4 SKS) di mana Thufeil bertindak sebagai Lead UI/UX Designer bersama Kelompok MIRACLE!\n\nThufeil merancang 55 frame master di Figma untuk 3 portal pengguna (Publik, Guru PAUD, dan Admin) lengkap dengan fitur KTA Digital ber-QR Code untuk absensi diklat, serta menyusun dokumen Software Design Document (SDD) teknis setebal 92 halaman. Desain aslinya bahkan bisa langsung kamu buka di link Figma yang ada di website lho!';
+  if (/himpaudi|miracle|kta|guru paud|sdd/i.test(q)) {
+    return 'Proyek HIMPAUDI Bekasi Timur ini proyek besar (4 SKS) di mana Thufeil bertindak sebagai Lead UI/UX Designer bersama Kelompok MIRACLE—dan kini tampil dengan versi pembaruan terbarunya (HIMPAUDI_Bekasi_Timur_Figma_Pro)!\n\nThufeil merancang 71 frame master di Figma (1 Design System 100% Native Auto-Layout, 61 layar Desktop 3 portal: Publik, Guru PAUD, & Admin, plus 9 layar Mobile 390px) dengan 4 alur prototipe, KTA Digital QR resmi (32.75.02.XXXX), E-Tiket QR & Scanner Presensi, menaungi 38 lembaga PAUD & 184 pendidik, serta dokumen SDD 92 halaman. Desain aslinya bisa langsung kamu buka lewat tautan Figma di website lho!';
   }
 
-  // Platform Keuangan RT 02
-  if (/rt\s*02|kas rt|iuran|maze|design thinking/i.test(q)) {
-    return 'Untuk proyek RT 02, ini adalah karya Penulisan Ilmiah UI/UX Thufeil di Figma yang dirancang lewat 5 tahap Design Thinking.\n\nSistem ini punya fitur pembayaran iuran via QRIS digital instan dan laporan transparansi kas warga. Kerennya lagi, prototipenya diuji langsung pakai Maze Usability Testing ke 17 warga dan pengurus, dan sukses meraih 100% Task Completion Rate!';
+  // Platform Keuangan RT 02 (Versi Awal & Redesain Prestige)
+  if (/rt\s*0*2|kas rt|iuran|maze|design thinking|redesign|redesain|prestige|porcelain/i.test(q)) {
+    return 'Untuk studi kasus Kas RT 02, Thufeil menampilkan dua iterasi sekaligus agar progres desainnya terlihat jelas!\n\n1. **Versi Awal (Design Thinking & Maze 100%)**: Dirancang lewat 5 tahap Design Thinking untuk alur QRIS dan transparansi kas, lalu diuji langsung via Maze ke 17 warga & pengurus dengan hasil 100% Task Completion Rate.\n\n2. **Redesain Edisi Prestige (57 Layar Figma Auto-Layout)**: Pembaruan visual menyeluruh ke gaya Luminous Porcelain dengan Floating Pill Navigation, tabular numerals, Paspor Iuran 12 bulan, Panel Bendahara (35 layar Desktop), serta 21 layar aplikasi Mobile 390px lengkap dengan 3 alur prototipe interaktif!';
+  }
+
+  // Umum pertanyaan Figma
+  if (/figma/i.test(q)) {
+    return 'Di Figma, Thufeil memamerkan 3 proyek UI/UX utama: HIMPAUDI Bekasi Timur versi terbaru (71 frame Pro 100% Auto-Layout), Redesain Iuran & Kas RT 002 Edisi Prestige (57 frame termasuk 21 layar mobile 390px), dan versi awal Platform Kas RT 02 (Maze 100% 17 responden). Mau saya ceritakan detail salah satunya?';
   }
 
   // BrandedYM & Bstation Booster
   if (/brandedym|toko pakaian|inventaris|bstation|bilibili|booster|apk/i.test(q)) {
-    return 'Thufeil juga punya proyek software praktis nih! Ada BrandedYM (aplikasi web inventaris toko baju berbasis Laravel 11 & PHP 8.4 dengan auto safety stock alert) dan Bstation Booster (riset simulasi telemetri streaming OTT menggunakan C# desktop, Node.js, dan APK Android Java). Kamu mau tahu yang mana dulu nih?';
+    return 'Thufeil juga punya proyek software praktis nih! Ada BrandedYM (aplikasi web inventaris toko pakaian berbasis Laravel & PHP 8.4 berdesain Dual-Theme Gelap/Terang lengkap dengan valuasi aset stok, pencarian Ctrl+K, alert stok menipis, dan ekspor PDF/Excel) dan Bstation Booster (riset simulasi telemetri streaming OTT menggunakan C# desktop, Node.js, dan APK Android Java). Kamu mau tahu yang mana dulu nih?';
   }
 
   // Poster Esports PMDC
@@ -293,20 +305,20 @@ function fallbackConversationalAnswer(rawQuery) {
 
   // Sertifikasi BNSP
   if (/bnsp|sertifikat|kompeten|junior web programmer/i.test(q)) {
-    return 'Tentu saja bersertifikat resmi! Thufeil memegang sertifikasi kompetensi nasional Junior Web Programmer dari BNSP (Badan Nasional Sertifikasi Profesi) tahun 2026, dan dinyatakan KOMPETEN pada seluruh 8 unit kompetensi standar industri rekayasa perangkat lunak web.';
+    return 'Tentu saja bersertifikat resmi! Thufeil memegang sertifikasi kompetensi nasional Junior Web Programmer dari BNSP (No. 62019 2514 5 0025680 2026 / No. Reg. TIK.705.01351.2026, LSP Universitas Gunadarma, berlaku 3 tahun sejak 15 Juli 2026) dan dinyatakan KOMPETEN pada seluruh 8 unit SKKNI. Scan 2 halaman sertifikat & PDF resminya bisa dilihat langsung di bagian "Sertifikat" pada website.';
   }
 
   // Kontak & Rekrutmen / Unduh CV
   if (/kontak|hubungi|rekrut|hire|wa|whatsapp|email|cv|download cv|unduh cv/i.test(q)) {
-    return 'Kamu bisa langsung menghubungi Thufeil melalui:\n• WhatsApp: +62 815-1471-3206 (klik kartu kontak di bawah)\n• Email: putrayama63@gmail.com\n• LinkedIn: linkedin.com/in/thufeil\n• GitHub: github.com/YAMA2063\n\nUntuk berkas CV ATS terbaru (PDF 4.1 KB yang sudah lengkap 6 bagian), kamu bisa langsung klik tombol "Unduh CV" di pojok kanan atas navbar atau di bagian kontak paling bawah website!';
+    return 'Kamu bisa langsung menghubungi Thufeil melalui:\n• WhatsApp: +62 815-1471-3206 (klik kartu kontak di bawah)\n• Email: putrayama63@gmail.com\n\nUntuk berkas CV ATS 1 halaman terbaru (memuat Skripsi RAG, desain UI/UX web dan mobile HIMPAUDI 71 layar serta aplikasi pembayaran iuran warga, dan sertifikat BNSP), kamu bisa langsung klik tombol "Unduh CV" di navbar atas atau bagian kontak bawah website!';
   }
 
   // Fallback Umum Portofolio
   return 'Saya asisten portofolio Muhammad Thufeil Putrayama. Saya siap bantu kamu cari tahu seputar:\n\n' +
     '1. Skripsi AI Chatbot RAG BAAK (Akurasi 86,67% & BM25 + ChromaDB)\n' +
-    '2. Proyek UI/UX HIMPAUDI Bekasi Timur (55 frame Figma & KTA Digital)\n' +
+    '2. Proyek UI/UX HIMPAUDI Bekasi Timur (71 frame Figma Pro & KTA Digital QR)\n' +
     '3. Otomasi AI YouTube GeoLogika & Lemminoid\n' +
-    '4. Platform Kas RT 02 (Maze Testing 100%)\n' +
+    '4. Platform Kas RT 02 (Versi Awal Maze 100% & Redesain Prestige 57 Layar)\n' +
     '5. Aplikasi Web BrandedYM & Bstation Booster\n' +
     '6. Pendidikan (S1 Gunadarma IPK 3,72) & Sertifikasi BNSP\n' +
     '7. Kontak & Unduh CV ATS Terbaru\n\n' +
@@ -394,7 +406,10 @@ function renderChatMarkdown(raw) {
 var fab=el('button','cx-fab');fab.type='button';fab.setAttribute('aria-haspopup','dialog');
 var fa=pic('cx-ava');fa.appendChild(el('i','cx-on'));var fl=el('span','cx-lab');fl.appendChild(el('b','','Tanya asisten'));fl.appendChild(el('small','','AI portofolio'));
 fab.appendChild(fa);fab.appendChild(fl);
-var tip=el('button','cx-tip','Ada yang mau ditanyakan tentang karya Thufeil? Tanya langsung di sini.');tip.type='button';tip.hidden=true;
+var tip=el('div','cx-tip');tip.hidden=true;tip.setAttribute('role','status');
+var tipBody=el('button','cx-tip-body','Ada yang mau ditanyakan tentang karya Thufeil? Tanya langsung di sini.');tipBody.type='button';
+var tipClose=el('button','cx-tip-x','×');tipClose.type='button';tipClose.setAttribute('aria-label','Tutup pemberitahuan asisten');
+tip.appendChild(tipBody);tip.appendChild(tipClose);
 
 // Dialog panel
 var box=el('section','cx');box.hidden=true;box.setAttribute('role','dialog');box.setAttribute('aria-label','AI portofolio');
@@ -489,27 +504,42 @@ form.addEventListener('submit',function(e){
 
 var closing = false;
 
+function hideTip(immediate) {
+  clearTimeout(tipShowTimer);
+  clearTimeout(tipHideTimer);
+  markTipSeen();
+  if (tip.hidden) return;
+  if (immediate || reduce) {
+    tip.classList.remove('hiding');
+    tip.hidden = true;
+    return;
+  }
+  tip.classList.add('hiding');
+  setTimeout(function () {
+    tip.hidden = true;
+    tip.classList.remove('hiding');
+  }, 280);
+}
+
 function toggle(s){
   if(closing) return;
   if(s){
+    hideTip(true);
     box.hidden = false;
     box.classList.remove('closing');
     fab.hidden = true;
-    tip.hidden = true;
     inp.focus();
   } else {
     if(box.hidden) return;
     if(reduce){
       box.hidden = true;
       fab.hidden = false;
-      tip.hidden = true;
       fab.focus();
       return;
     }
     closing = true;
     box.classList.add('closing');
     fab.hidden = false;
-    tip.hidden = true;
     setTimeout(function(){
       box.hidden = true;
       box.classList.remove('closing');
@@ -521,14 +551,27 @@ function toggle(s){
 
 fab.addEventListener('click',function(){toggle(true)});
 close.addEventListener('click',function(){toggle(false)});
-tip.addEventListener('click',function(){toggle(true)});
+tipBody.addEventListener('click',function(){toggle(true)});
+tipClose.addEventListener('click',function(e){e.stopPropagation();hideTip(false);});
 box.addEventListener('keydown',function(e){if(e.key==='Escape')toggle(false)});
-setTimeout(function(){
-  if(box.hidden&&!tipShown){
-    tipShown=true;
-    tip.hidden=false;
-    setTimeout(function(){tip.hidden=true},9000);
-  }
-}, 4500);
+
+// Tampilkan pemberitahuan 1x per sesi kunjungan, jangan muncul ulang saat halaman di-refresh
+if (!hasSeenTip()) {
+  tipShowTimer = setTimeout(function(){
+    if(box.hidden && !hasSeenTip()){
+      markTipSeen();
+      tip.classList.remove('hiding');
+      tip.hidden = false;
+      tipHideTimer = setTimeout(function(){ hideTip(false); }, 10000);
+    }
+  }, 3500);
+  tip.addEventListener('mouseenter', function(){ clearTimeout(tipHideTimer); });
+  tip.addEventListener('mouseleave', function(){
+    if (!tip.hidden) {
+      clearTimeout(tipHideTimer);
+      tipHideTimer = setTimeout(function(){ hideTip(false); }, 5000);
+    }
+  });
+}
 
 })();
