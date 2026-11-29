@@ -310,7 +310,7 @@ function fallbackConversationalAnswer(rawQuery) {
 
   // Kontak & Rekrutmen / Unduh CV
   if (/kontak|hubungi|rekrut|hire|wa|whatsapp|email|cv|download cv|unduh cv/i.test(q)) {
-    return 'Kamu bisa langsung menghubungi Thufeil melalui:\n• WhatsApp: +62 815-1471-3206 (klik kartu kontak di bawah)\n• Email: putrayama63@gmail.com\n\nUntuk berkas CV ATS 1 halaman terbaru (memuat Skripsi RAG, desain UI/UX web dan mobile HIMPAUDI 71 layar serta aplikasi pembayaran iuran warga, dan sertifikat BNSP), kamu bisa langsung klik tombol "Unduh CV" di navbar atas atau bagian kontak bawah website!';
+    return 'Kamu bisa langsung menghubungi Thufeil melalui:\n• WhatsApp: +62 815-1471-3206 (klik kartu kontak di bawah)\n• Email: putrayama63@gmail.com\n\nUntuk berkas CV ATS 1 halaman terbaru (memuat aplikasi web chatbot AI berbasis RAG dengan hybrid search, desain UI/UX web dan mobile HIMPAUDI 71 layar serta aplikasi pembayaran iuran warga, dan sertifikat BNSP), kamu bisa langsung klik tombol "Unduh CV" di navbar atas atau bagian kontak bawah website!';
   }
 
   // Fallback Umum Portofolio
